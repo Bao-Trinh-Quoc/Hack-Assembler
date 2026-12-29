@@ -1,24 +1,9 @@
-// string::substr
 #include <iostream>
 #include <string>
-#include <algorithm>
 
-int main ()
-{
-  std::string str="We think in generalities, but we                   live        in      details.";
-                                           // (quoting Alfred N. Whitehead)
-
-  std::string str2 = str.substr (3,5);     // "think"
-
-  std::size_t pos = str.find("live");      // position of "live" in str
-
-  std::string str3 = str.substr (pos);     // get from "live" to the end
-
-//   std::cout << str2 << ' ' << str3 << '\n';
-    std::cout << str3 << '\n';
-
-    str.erase(remove_if(str.begin(), str.end(), isspace), str.end()); 
-
-
-  return 0;
+int main() {
+    std::string s = "D=D+1;JLE";
+    size_t idx = s.find(";");
+    std::string result = s.substr(idx + 1); // "ello"
+    std::cout << result << '\n';
 }

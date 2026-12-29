@@ -55,6 +55,61 @@ public:
             return C_INS;
     }
 
+    string symbol() {
+        if (instructionType() == A_INS)
+            // get rid of @
+            return currentInstruction.substr(1);
+
+        return "";
+    }
+
+    string dest() {
+        if (instructionType() == C_INS) {
+            // if there are no =, return ""
+            size_t idx = currentInstruction.find("=");
+            if (idx == string::npos)
+                return "";
+            // otherwise return the part before =
+            return currentInstruction.substr(0, idx);
+        }
+        return "";
+    }
+
+    string comp() {
+        if (instructionType() == C_INS) {
+            int start = 0;
+            int end = 0;
+            size_t idx = currentInstruction.find("=");
+            if (idx == string::npos)
+                start = 0;
+            else
+                start = idx + 1;
+
+            // find the pos before ;
+            size_t idx2 = currentInstruction.find(";");
+            if (idx2 == string::npos)
+                end = currentInstruction.size();
+            else
+                end = idx2;
+
+            return currentInstruction.substr(start, end - start);
+        }
+
+        return "";
+    }
+
+    string jump() {
+        if (instructionType() == C_INS) {
+            size_t idx = currentInstruction.find(";");
+            if (idx == string::npos)
+                return "";
+            // return the part after ;
+            return currentInstruction.substr(idx + 1);
+        }
+
+        return "";
+    }
+
 };
 
 
